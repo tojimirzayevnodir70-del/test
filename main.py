@@ -1,20 +1,19 @@
-
 import asyncio
 import os
 import tempfile
-import subprocess
+from aiohttp import web
 
 from aiogram import Bot, Dispatcher, F
 from aiogram.types import Message, FSInputFile
 from aiogram.filters import CommandStart
 from aiogram.enums import ChatAction
-
-TOKEN = "9132966129:AAHTCmNWLnN9NOEw2Eb9QecynvVewKvTVS0"
+# wefwerfewrkljghwelkjghwlekjgh
+TOKEN = os.environ.get("BOT_TOKEN", "9132966129:AAHTCmNWLnN9NOEw2Eb9QecynvVewKvTVS0")
 
 bot = Bot(token=TOKEN)
 dp = Dispatcher()
 
-
+# wefwerferfqwefeqrf
 @dp.message(CommandStart())
 async def start(message: Message):
     await message.answer(
@@ -129,8 +128,23 @@ async def document_handler(message: Message):
     )
 
 
+async def handle(request):
+    return web.Response(text="Bot ishlamoqda!")
+
+
+async def start_web_server():
+    app = web.Application()
+    app.router.add_get("/", handle)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    port = int(os.environ.get("PORT", 10000))
+    site = web.TCPSite(runner, "0.0.0.0", port)
+    await site.start()
+
+
 async def main():
-    print("Bot ishga tushdi!")
+    await start_web_server()
+    print("Bot va veb-server ishga tushdi!")
     await dp.start_polling(bot)
 
 
